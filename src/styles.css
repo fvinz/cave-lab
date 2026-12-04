@@ -1021,14 +1021,20 @@ section[id] { scroll-margin-top: 96px; }
   transform: scaleY(var(--filo, 1));
   transform-origin: top;
 }
+/* La spina passa sempre sotto i numeri: l'ingresso animato dà a ogni
+   esperimento un suo livello (transform/opacity), e senza z-index la
+   spina, disegnata dopo, finirebbe sopra i cerchi */
+.lab-timeline::before, .lab-timeline::after { z-index: 0; }
 /* Numeri spenti finché la spina non li raggiunge */
 .lab-timeline.is-viva .lab-step:not(.is-acceso) .lab-step-index {
-  background: var(--color-surface);
+  /* vetro sopra la roccia piena: la spina non traspare dal cerchio */
+  background: linear-gradient(var(--color-surface), var(--color-surface)), var(--color-bg);
   color: var(--color-muted);
 }
 .lab-step-index { transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out); }
 .lab-step {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr);
   gap: var(--space-md);
