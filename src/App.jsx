@@ -7,7 +7,6 @@ import Community from "./components/Community.jsx";
 import Eventi from "./components/Eventi.jsx";
 import CaveLeague from "./components/CaveLeague.jsx";
 import Territorio from "./components/Territorio.jsx";
-import Galleria from "./components/Galleria.jsx";
 import Contatti from "./components/Contatti.jsx";
 import Footer from "./components/Footer.jsx";
 import CookieBanner from "./components/CookieBanner.jsx";
@@ -25,7 +24,6 @@ export default function App() {
         <Eventi />
         <Territorio />
         <CaveLeague />
-        <Galleria />
         <Contatti />
       </main>
       <Footer />

@@ -1,7 +1,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import Icon from "./Icon.jsx";
+import Archivio from "./Archivio.jsx";
 import useReveal from "../hooks/useReveal.js";
 import { COMMUNITY, EVENTI } from "../content.js";
 import { isInArrivo } from "../date.js";
@@ -10,9 +10,8 @@ const GRUPPI = Object.fromEntries(COMMUNITY.gruppi.map((g) => [g.symbol, g]));
 
 /* Il quaderno che si scrive: scorrendo, la spina della timeline si
    traccia verso il basso e accende il numero di ogni esperimento quando
-   lo raggiunge; nell'archivio gli esperimenti conclusi si spuntano uno
-   alla volta. Con prefers-reduced-motion la spina è già tracciata, i
-   numeri accesi e le spunte al loro posto. */
+   lo raggiunge. Con prefers-reduced-motion la spina è già tracciata e
+   i numeri accesi. (Le spunte dell'archivio vivono in Archivio.jsx.) */
 function useQuaderno(scope) {
   useGSAP(
     () => {
@@ -31,18 +30,6 @@ function useQuaderno(scope) {
           });
           q(".lab-step").forEach((step) => {
             ScrollTrigger.create({ trigger: step, start: "top 62%", toggleClass: "is-acceso" });
-          });
-        }
-
-        const archivio = q(".lab-archivio-list")[0];
-        if (archivio) {
-          const righe = q(".lab-archivio-list li");
-          const tl = gsap.timeline({
-            scrollTrigger: { trigger: archivio, start: "top 80%", end: "bottom 55%", scrub: 0.4 },
-          });
-          righe.forEach((riga, i) => {
-            tl.fromTo(riga.querySelector(".lab-spunta"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", duration: 0.6 }, i * 0.5);
-            tl.fromTo(riga, { opacity: 0.6 }, { opacity: 1, ease: "none", duration: 0.6 }, i * 0.5);
           });
         }
 
@@ -103,22 +90,7 @@ export default function Eventi() {
           </p>
         )}
 
-        {conclusi.length > 0 && (
-          <div className="lab-archivio" data-reveal>
-            <h3 className="lab-archivio-title">Esperimenti conclusi</h3>
-            <ul className="lab-archivio-list">
-              {conclusi.map((evento) => (
-                <li key={evento.title}>
-                  <span className="lab-archivio-date">{evento.date}</span>
-                  <span className="lab-archivio-name">
-                    <Icon name="check" className="lab-spunta" />
-                    {evento.title}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <Archivio conclusi={conclusi} />
       </div>
     </section>
   );

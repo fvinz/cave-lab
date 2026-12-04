@@ -14,11 +14,10 @@ export const SOCIAL = {
   luogo: "Cave (RM), Italia",
 };
 
-/* Galleria Instagram: ogni voce ha l'anteprima locale (public/instagram/)
-   e il link al post. Per aggiungere un post: salva l'anteprima in
-   public/instagram/<codice>.jpg e aggiungi { img, url, caption } qui.
-   Didascalie senza trattino lungo (—): usare due punti o virgola.
-   Il più recente in cima: il sito ne mostra solo i primi 9. */
+/* Post Instagram (anteprima locale in public/instagram/ + link).
+   Il sito non li mostra più: le foto degli eventi passati vivono in
+   ARCHIVIO. L'elenco resta come registro dei post già visti dalla
+   sincronizzazione settimanale. Didascalie senza trattino lungo (—). */
 export const INSTAGRAM_POSTS = [
   { img: "/instagram/Dee3p8eDPHf.jpg", url: "https://www.instagram.com/p/Dee3p8eDPHf/", caption: "In Vino Veritas: grazie a chi ha riempito Piazza Garibaldi" },
   { img: "/instagram/DePXbUqDJLd.jpg", url: "https://www.instagram.com/p/DePXbUqDJLd/", caption: "Le tre cantine di In Vino Veritas: Tre D, Casale San Paolo e Neri" },
@@ -49,7 +48,6 @@ export const NAV_LINKS = [
   { href: "#territorio", label: "Territorio" },
   { href: "#cave-league", label: "Cave League" },
   { href: "/pe-fratte/", label: "Pe' Fratte" },
-  { href: "#galleria", label: "Galleria" },
 ];
 
 /* Hero "Prossimi esperimenti": mostra gli EVENTI con `evidenza` ancora
@@ -503,11 +501,94 @@ export const CAVE_LEAGUE = {
   ],
 };
 
-export const GALLERIA_FALLBACK = [
-  { icon: "flask", color: "#7C3AED", caption: "Eventi in piazza" },
-  { icon: "testtube", color: "#22A55E", caption: "Laboratori creativi" },
-  { icon: "plant", color: "#FFC53D", dark: true, caption: "Volontariato ambientale" },
-  { icon: "spark", color: "#FF5C8A", caption: "Feste di comunità" },
-  { icon: "map", color: "#2CC7C7", caption: "Il territorio" },
-  { icon: "palette", color: "#8C6BFF", caption: "Arte e creatività" },
+/* ARCHIVIO: gli esperimenti conclusi, con le foto vere di ciascuno.
+   Compare nella sezione Eventi, sotto "In arrivo": un menu per
+   esperimento e, per ognuno, il racconto, le date passate e le foto.
+   - `prefisso`: le voci di EVENTI il cui titolo inizia così finiscono
+     qui quando sono passate (nella lista si legge la parte dopo i due
+     punti). Una voce compare solo se ha almeno una data conclusa; le
+     voci si ordinano da sole, la più recente per prima.
+   - `foto`: file in public/archivio/<id>/ (.jpg + .webp accanto),
+     `w`/`h` reali. Le prime 6 sono visibili, le altre con "Vedi tutte".
+   - `video`: clip breve senza audio, parte da sola quando è visibile.
+   Solo materiale vero dell'evento: niente foto di repertorio. */
+const fotoPf = (src) => {
+  const f = PE_FRATTE.galleria.find((m) => m.src === src);
+  return { src: f.src, w: f.w, h: f.h, alt: f.alt };
+};
+
+export const ARCHIVIO = [
+  {
+    id: "pe-fratte",
+    nome: "Pe' Fratte",
+    prefisso: "Pe' Fratte",
+    periodo: "Da settembre 2026",
+    racconto: "La comunità trekking di Cave Lab: camminate di gruppo, senza fretta, sui monti del Lazio e dintorni. Una foto per uscita, le altre sono nella pagina di Pe' Fratte.",
+    foto: [
+      fotoPf("/pe-fratte/galleria/lupone-vetta-gruppo.jpg"),
+      fotoPf("/pe-fratte/galleria/crepacuore-vetta-gruppo.jpg"),
+      fotoPf("/pe-fratte/galleria/autore-vetta-gruppo.jpg"),
+      fotoPf("/pe-fratte/galleria/cavo-vetta-striscione.jpg"),
+      fotoPf("/pe-fratte/galleria/gennaro-gruppo-bosco.jpg"),
+      fotoPf("/pe-fratte/galleria/scalambra-gruppo-panchina.jpg"),
+    ],
+    link: { href: "/pe-fratte/#galleria", label: "Tutte le foto delle uscite" },
+  },
+  {
+    id: "in-vino-veritas",
+    nome: "In Vino Veritas",
+    prefisso: "In Vino Veritas",
+    periodo: "Sabato 10 ottobre 2026",
+    racconto: "Una sera di degustazione in Piazza Giuseppe Garibaldi con tre cantine del territorio, Tre D, Casale San Paolo e Azienda Agricola Neri, la cucina e un DJ set in piazza.",
+    foto: [
+      { src: "/archivio/in-vino-veritas/ivv-01.jpg", w: 1400, h: 936, alt: "Piazza Garibaldi piena di gente la sera, tra i gazebo e le facciate del paese vecchio" },
+      { src: "/archivio/in-vino-veritas/ivv-02.jpg", w: 1400, h: 936, alt: "Un tavolo di amici sotto il gazebo alza i calici, sulla tovaglia a quadri rossi" },
+      { src: "/archivio/in-vino-veritas/ivv-03.jpg", w: 936, h: 1400, alt: "Le bottiglie delle cantine in fila sul banco con la tovaglia a quadri" },
+      { src: "/archivio/in-vino-veritas/ivv-04.jpg", w: 936, h: 1400, alt: "In cucina si saltano le padelle sul fuoco, dietro la porta di un locale del centro" },
+      { src: "/archivio/in-vino-veritas/ivv-05.jpg", w: 1400, h: 936, alt: "Due ragazze si abbracciano e fanno una smorfia con il calice in mano" },
+      { src: "/archivio/in-vino-veritas/ivv-06.jpg", w: 1400, h: 936, alt: "Il DJ alla consolle davanti a un vecchio portone di legno" },
+      { src: "/archivio/in-vino-veritas/ivv-07.jpg", w: 1400, h: 936, alt: "Le panche sotto i gazebo bianchi, sul selciato della piazza" },
+      { src: "/archivio/in-vino-veritas/ivv-08.jpg", w: 1050, h: 1400, alt: "Un piatto con paccheri al sugo, spaghetti e polpette, appoggiato su un tavolo di legno" },
+      { src: "/archivio/in-vino-veritas/ivv-09.jpg", w: 1400, h: 935, alt: "Un calice di rosso davanti al grembiule rosso di In Vino Veritas" },
+      { src: "/archivio/in-vino-veritas/ivv-10.jpg", w: 1400, h: 936, alt: "Un ragazzo con il grembiule della serata saluta con la mano alzata e il calice nell'altra" },
+      { src: "/archivio/in-vino-veritas/ivv-11.jpg", w: 936, h: 1400, alt: "Il cartello dipinto a mano della Cantina Tre D, con i tralci di vite" },
+      { src: "/archivio/in-vino-veritas/ivv-12.jpg", w: 1400, h: 936, alt: "Selfie di quattro ragazzi sorridenti in piazza" },
+    ],
+  },
+  {
+    id: "cinema",
+    nome: "Cinema sotto le stelle",
+    prefisso: "Cinema sotto le stelle",
+    periodo: "Luglio e agosto 2026",
+    racconto: "Quattro martedì d'estate, quattro film italiani all'aperto nel giardino di Liberty Photo. Ingresso gratuito.",
+    video: { src: "/archivio/cinema/proiezione.mp4", poster: "/archivio/cinema/proiezione-poster.jpg", w: 720, h: 1280, alt: "Il pubblico seduto nel giardino davanti allo schermo, durante una proiezione serale" },
+    foto: [
+      { src: "/archivio/cinema/locandina-isola-delle-rose.jpg", w: 720, h: 1280, alt: "Locandina della serata del 14 luglio: L'incredibile storia dell'Isola delle Rose" },
+      { src: "/archivio/cinema/locandina-mediterraneo.jpg", w: 720, h: 1280, alt: "Locandina della serata del 28 luglio: Mediterraneo" },
+      { src: "/archivio/cinema/locandina-un-sacco-bello.jpg", w: 720, h: 1280, alt: "Locandina della serata dell'11 agosto: Un sacco bello" },
+      { src: "/archivio/cinema/locandina-il-sorpasso.jpg", w: 720, h: 1280, alt: "Locandina della serata del 18 agosto: Il sorpasso" },
+    ],
+  },
+  {
+    id: "cave-league",
+    nome: "Cave League",
+    prefisso: "Cave League",
+    periodo: "5–14 giugno 2026",
+    racconto: "Dieci giorni all'Anfiteatro del Calcio: il torneo tra i rioni di Cave, chiuso dalla Super Bowl Night e dalle premiazioni.",
+    foto: [
+      { src: "/archivio/cave-league/cl-01.jpg", w: 1400, h: 934, alt: "I campioni festeggiano a centrocampo tra le fontane di scintille e i coriandoli" },
+      { src: "/archivio/cave-league/cl-02.jpg", w: 931, h: 1400, alt: "Un giocatore in maglia gialla calcia il pallone sul campo dell'Anfiteatro" },
+      { src: "/archivio/cave-league/cl-03.jpg", w: 1050, h: 1400, alt: "Le gradinate piene di pubblico la sera, con il campo illuminato sullo sfondo" },
+      { src: "/archivio/cave-league/cl-04.jpg", w: 1400, h: 931, alt: "Un gruppo di ragazze in posa sul campo durante la serata" },
+      { src: "/archivio/cave-league/cl-05.jpg", w: 1400, h: 1050, alt: "Foto di gruppo delle squadre sul prato, con i pini e le montagne alle spalle" },
+      { src: "/archivio/cave-league/cl-06.jpg", w: 933, h: 1400, alt: "Un'azione di gioco sul campo, tra le transenne rosse e la struttura delle luci" },
+      { src: "/archivio/cave-league/cl-07.jpg", w: 1000, h: 666, alt: "La squadra vincitrice sdraiata e in posa sul campo, sotto i riflettori" },
+      { src: "/archivio/cave-league/cl-08.jpg", w: 933, h: 1400, alt: "Il capocannoniere con il premio in mano, a bordo campo" },
+      { src: "/archivio/cave-league/cl-09.jpg", w: 1050, h: 1400, alt: "Una partita nel tardo pomeriggio, con i pini sopra il campo" },
+      { src: "/archivio/cave-league/cl-10.jpg", w: 1400, h: 931, alt: "Un gruppo di ragazzi seduti sulle gradinate di pietra dell'Anfiteatro" },
+      { src: "/archivio/cave-league/cl-11.jpg", w: 933, h: 1400, alt: "Il pallone sul dischetto, davanti alla porta" },
+      { src: "/archivio/cave-league/cl-12.jpg", w: 1400, h: 1050, alt: "Una tavolata di ragazzi a cena sotto il pergolato" },
+    ],
+    link: { href: "/league/", label: "Entra nella Cave League" },
+  },
 ];

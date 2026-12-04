@@ -98,7 +98,7 @@ The palette reads as gemstones catching light against black rock: desaturated en
 
 ### Tertiary
 - **Ambra / Amber** (`#FFB020` with a `#FFF6E6` cream): the Cave League sub-system's entire palette. It exists to feel like a different, more energetic broadcast — deliberately the only place saturated warm color and Barlow Condensed type appear together. Do not bleed amber into the main site's sections; do not use the main palette's violets inside the League block's hero/podium.
-- **Tile Accents** (`tile-cultura` `#7C3AED`, `tile-ambiente` `#22A55E`, `tile-eventi` `#FFC53D`, `tile-sociale` `#FF5C8A`, `tile-territorio` `#2CC7C7`, `tile-creativita` `#8C6BFF`): a distinct, brighter six-color family reserved exclusively for the six periodic-table activity tiles (`ELEMENTI`) and their gallery-fallback echo — one color per activity, driving each tile's `--tile-color` glow and border tint. Deliberately more saturated than the primary/secondary UI accents so each tile reads as its own "element," the way real periodic-table cells are color-coded by category.
+- **Tile Accents** (`tile-cultura` `#7C3AED`, `tile-ambiente` `#22A55E`, `tile-eventi` `#FFC53D`, `tile-sociale` `#FF5C8A`, `tile-territorio` `#2CC7C7`, `tile-creativita` `#8C6BFF`): a distinct, brighter six-color family reserved exclusively for the six periodic-table activity tiles (`ELEMENTI`) — one color per activity, driving each tile's `--tile-color` glow and border tint. Deliberately more saturated than the primary/secondary UI accents so each tile reads as its own "element," the way real periodic-table cells are color-coded by category.
 
 ### Neutral
 - **Argento-Lilla / Silver-Lilac** (`#ECE8F6`): primary text, hairline borders, engraved linework (the territorio illustration, icon strokes).
@@ -128,7 +128,7 @@ The palette reads as gemstones catching light against black rock: desaturated en
 
 ## Layout
 
-Single-column content max-width `1200px` (`1320px` above 1440px), one shared left edge for hero and section text blocks. The page is organized into four narrative "atti" (Identità → Cosa facciamo → La prova → Il luogo e l'invito), each opening with the largest spacing step so scroll position itself communicates structure. The periodic-table activity grid is fixed at `repeat(3, 1fr)` / 2 / 1 across breakpoints specifically sized for its 6 tiles (3×2 → 2×3 → 1×6); the Instagram gallery is fixed at 3 columns for its 9 tiles for the same reason — changing either item count without updating the grid reopens an orphaned last row. Mobile breakpoint at `1023px` (not the more common `767px`) because the nav was found to wrap earlier than expected during testing.
+Single-column content max-width `1200px` (`1320px` above 1440px), one shared left edge for hero and section text blocks. The page is organized into four narrative "atti" (Identità → Cosa facciamo → La prova → Il luogo e l'invito), each opening with the largest spacing step so scroll position itself communicates structure. The periodic-table activity grid is fixed at `repeat(3, 1fr)` / 2 / 1 across breakpoints specifically sized for its 6 tiles (3×2 → 2×3 → 1×6) — changing the item count without updating the grid reopens an orphaned last row. The events archive (`ARCHIVIO`, inside Eventi) is the opposite case: a menu of pill tabs per esperimento and a glass panel whose photos sit in a 2/3-column masonry (`columns`), so any photo count and any aspect ratio work without cropping. Mobile breakpoint at `1023px` (not the more common `767px`) because the nav was found to wrap earlier than expected during testing.
 
 ## Elevation & Depth
 
@@ -175,7 +175,7 @@ Six tiles, each a chemistry-style element card: a small muted atomic-number labe
 - **Do** keep every interactive surface's hover state a vertical lift + glow brighten, per the Crystals-Lift Rule.
 - **Do** use `amethyst-deep` (`#6B45D9`), never `amethyst-light` (`#9D7BFF`), as a filled button background — the lighter step fails AA contrast with white text.
 - **Do** keep the Cave League block's amber/Barlow-Condensed voice exclusive to that section.
-- **Do** treat the periodic-table grid (6 tiles) and Instagram gallery (9 tiles) counts as structural — update the CSS grid columns if the count ever changes, to avoid an orphaned row.
+- **Do** treat the periodic-table grid (6 tiles) count as structural — update the CSS grid columns if the count ever changes, to avoid an orphaned row.
 - **Do** keep every card and panel translucent or gradient-tinted; a flat opaque fill anywhere breaks the "everything is glass, metal, or crystal" material logic.
 
 ### Don't:

@@ -10,6 +10,7 @@ import { FilaDiPini, Foglia, Paesaggio } from "./Natura.jsx";
 import useNatura from "./useNatura.js";
 import NomeUscita from "./NomeUscita.jsx";
 import CookieBanner, { openCookieBanner } from "../components/CookieBanner.jsx";
+import ClipMuta from "../components/ClipMuta.jsx";
 import { COMMUNITY, EVENTI, PE_FRATTE } from "../content.js";
 import { isInArrivo } from "../date.js";
 
@@ -294,46 +295,6 @@ function ComeFunziona() {
   );
 }
 
-/* Clip breve senza audio: parte da sola in loop solo quando è visibile.
-   Con prefers-reduced-motion resta ferma sul poster, con i controlli. */
-function VideoClip({ v }) {
-  const ref = useRef(null);
-  const [fermo, setFermo] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setFermo(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) el.play().catch(() => {});
-        else el.pause();
-      },
-      { threshold: 0.35 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <video
-      ref={ref}
-      src={v.src}
-      poster={v.poster}
-      width={v.w}
-      height={v.h}
-      muted
-      loop
-      playsInline
-      preload="none"
-      controls={fermo}
-      aria-label={v.alt}
-    />
-  );
-}
-
 function Galleria() {
   const media = PE_FRATTE.galleria;
   if (media.length === 0) return null;
@@ -391,7 +352,7 @@ function GruppoGalleria({ g, recente }) {
       )}
       {g.larghi.map((m) => (
         <figure key={m.src} className="pf-media pf-media-largo" data-reveal>
-          {m.tipo === "video" ? <VideoClip v={m} /> : <FotoMedia f={m} />}
+          {m.tipo === "video" ? <ClipMuta v={m} /> : <FotoMedia f={m} />}
         </figure>
       ))}
       <div className="pf-galleria" id={idGriglia}>
@@ -402,7 +363,7 @@ function GruppoGalleria({ g, recente }) {
             /* solo i primi entrano con l'animazione; gli altri compaiono subito */
             data-reveal={i < visibili ? "" : undefined}
           >
-            {m.tipo === "video" ? <VideoClip v={m} /> : <FotoMedia f={m} />}
+            {m.tipo === "video" ? <ClipMuta v={m} /> : <FotoMedia f={m} />}
           </figure>
         ))}
       </div>
