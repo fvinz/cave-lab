@@ -508,6 +508,9 @@ export const CAVE_LEAGUE = {
      qui quando sono passate (nella lista si legge la parte dopo i due
      punti). Una voce compare solo se ha almeno una data conclusa; le
      voci si ordinano da sole, la più recente per prima.
+   - `simbolo` e `copertina` disegnano la tessera del menu (copertina
+     4:3, 640×480); `unita` dà il conteggio sulla tessera ("7 uscite")
+     quando le date sono più d'una.
    - `foto`: file in public/archivio/<id>/ (.jpg + .webp accanto),
      `w`/`h` reali. Le prime 6 sono visibili, le altre con "Vedi tutte".
    - `video`: clip breve senza audio, parte da sola quando è visibile.
@@ -520,6 +523,9 @@ const fotoPf = (src) => {
 export const ARCHIVIO = [
   {
     id: "pe-fratte",
+    simbolo: "Pf",
+    copertina: "/archivio/pe-fratte/copertina.jpg",
+    unita: "uscite",
     nome: "Pe' Fratte",
     prefisso: "Pe' Fratte",
     periodo: "Da settembre 2026",
@@ -536,6 +542,8 @@ export const ARCHIVIO = [
   },
   {
     id: "in-vino-veritas",
+    simbolo: "Iv",
+    copertina: "/archivio/in-vino-veritas/copertina.jpg",
     nome: "In Vino Veritas",
     prefisso: "In Vino Veritas",
     periodo: "Sabato 10 ottobre 2026",
@@ -557,6 +565,9 @@ export const ARCHIVIO = [
   },
   {
     id: "cinema",
+    simbolo: "Ci",
+    copertina: "/archivio/cinema/copertina.jpg",
+    unita: "serate",
     nome: "Cinema sotto le stelle",
     prefisso: "Cinema sotto le stelle",
     periodo: "Luglio e agosto 2026",
@@ -571,23 +582,25 @@ export const ARCHIVIO = [
   },
   {
     id: "cave-league",
+    simbolo: "Cl",
+    copertina: "/archivio/cave-league/copertina.jpg",
     nome: "Cave League",
     prefisso: "Cave League",
     periodo: "5–14 giugno 2026",
     racconto: "Dieci giorni all'Anfiteatro del Calcio: il torneo tra i rioni di Cave, chiuso dalla Super Bowl Night e dalle premiazioni.",
     foto: [
-      { src: "/archivio/cave-league/cl-01.jpg", w: 1400, h: 934, alt: "I campioni festeggiano a centrocampo tra le fontane di scintille e i coriandoli" },
-      { src: "/archivio/cave-league/cl-02.jpg", w: 931, h: 1400, alt: "Un giocatore in maglia gialla calcia il pallone sul campo dell'Anfiteatro" },
-      { src: "/archivio/cave-league/cl-03.jpg", w: 1050, h: 1400, alt: "Le gradinate piene di pubblico la sera, con il campo illuminato sullo sfondo" },
-      { src: "/archivio/cave-league/cl-04.jpg", w: 1400, h: 931, alt: "Un gruppo di ragazze in posa sul campo durante la serata" },
-      { src: "/archivio/cave-league/cl-05.jpg", w: 1400, h: 1050, alt: "Foto di gruppo delle squadre sul prato, con i pini e le montagne alle spalle" },
-      { src: "/archivio/cave-league/cl-06.jpg", w: 933, h: 1400, alt: "Un'azione di gioco sul campo, tra le transenne rosse e la struttura delle luci" },
-      { src: "/archivio/cave-league/cl-07.jpg", w: 1000, h: 666, alt: "La squadra vincitrice sdraiata e in posa sul campo, sotto i riflettori" },
-      { src: "/archivio/cave-league/cl-08.jpg", w: 933, h: 1400, alt: "Il capocannoniere con il premio in mano, a bordo campo" },
-      { src: "/archivio/cave-league/cl-09.jpg", w: 1050, h: 1400, alt: "Una partita nel tardo pomeriggio, con i pini sopra il campo" },
-      { src: "/archivio/cave-league/cl-10.jpg", w: 1400, h: 931, alt: "Un gruppo di ragazzi seduti sulle gradinate di pietra dell'Anfiteatro" },
-      { src: "/archivio/cave-league/cl-11.jpg", w: 933, h: 1400, alt: "Il pallone sul dischetto, davanti alla porta" },
-      { src: "/archivio/cave-league/cl-12.jpg", w: 1400, h: 1050, alt: "Una tavolata di ragazzi a cena sotto il pergolato" },
+      { src: "/archivio/cave-league/cl-01.jpg", w: 1400, h: 934, alt: "I campioni festeggiano a centrocampo con il trofeo, tra le fontane di scintille e i coriandoli" },
+      { src: "/archivio/cave-league/cl-02.jpg", w: 1050, h: 1400, alt: "Gli spalti pieni al tramonto, sotto i pini, con il campo illuminato sullo sfondo" },
+      { src: "/archivio/cave-league/cl-03.jpg", w: 931, h: 1400, alt: "Un giocatore in maglia gialla calcia il pallone sotto i riflettori" },
+      { src: "/archivio/cave-league/cl-04.jpg", w: 1400, h: 933, alt: "Giocatori in maglia azzurra sul campo, con le gradinate piene di pubblico alle spalle" },
+      { src: "/archivio/cave-league/cl-05.jpg", w: 1050, h: 1400, alt: "Il pubblico in piedi sugli spalti di notte, davanti al campo illuminato" },
+      { src: "/archivio/cave-league/cl-06.jpg", w: 931, h: 1400, alt: "Un giocatore con la maglia rossa numero 6 sul campo al tramonto, con le montagne sullo sfondo" },
+      { src: "/archivio/cave-league/cl-07.jpg", w: 933, h: 1400, alt: "Un giocatore in maglia azzurra colpisce il pallone al volo, con il pubblico sulle gradinate" },
+      { src: "/archivio/cave-league/cl-08.jpg", w: 1050, h: 1400, alt: "Una partita nel tardo pomeriggio, con i pini sopra il campo e le ombre lunghe sull'erba" },
+      { src: "/archivio/cave-league/cl-09.jpg", w: 1000, h: 666, alt: "La squadra vincitrice sdraiata e in posa sul campo, sotto i riflettori" },
+      { src: "/archivio/cave-league/cl-10.jpg", w: 933, h: 1400, alt: "Un giocatore con la maglia numero 8 controlla il pallone davanti alla porta, con i ragazzi seduti sugli spalti" },
+      { src: "/archivio/cave-league/cl-11.jpg", w: 1400, h: 931, alt: "Il pubblico seduto sulle gradinate di pietra dell'Anfiteatro" },
+      { src: "/archivio/cave-league/cl-12.jpg", w: 933, h: 1400, alt: "Un'azione di gioco tra un giocatore in arancione e uno in azzurro, davanti agli spalti" },
     ],
     link: { href: "/league/", label: "Entra nella Cave League" },
   },

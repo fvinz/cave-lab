@@ -48,6 +48,10 @@ test("ogni foto dell'archivio esiste, con il .webp accanto e le misure", () => {
       assert.ok(m.w > 0 && m.h > 0 && m.alt, `misure o alt mancanti in ${m.src}`);
       if (m.src.endsWith(".jpg")) assert.ok(existsSync(PUBLIC + m.src.replace(/\.jpg$/, ".webp")), `manca il webp di ${m.src}`);
     }
+    if (voce.copertina) {
+      assert.ok(existsSync(PUBLIC + voce.copertina), `manca la copertina di ${voce.id}`);
+      assert.ok(existsSync(PUBLIC + voce.copertina.replace(/\.jpg$/, ".webp")), `manca il webp della copertina di ${voce.id}`);
+    }
     if (voce.video) assert.ok(existsSync(PUBLIC + voce.video.poster), `manca il poster di ${voce.id}`);
   }
 });
